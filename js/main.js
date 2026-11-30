@@ -214,4 +214,58 @@
     renderDotsAndButtons();
     startAutoSlide();
   }
+
+  // Animated Trainer Impact Counters (11 Years, 7,000+, 20K+)
+  const counterNodes = Array.from(document.querySelectorAll("[data-count-target]"));
+  if (counterNodes.length) {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const formatValue = (val, suffix) => `${val.toLocaleString("en-US")}${suffix}`;
+
+    const animateCounter = (el) => {
+      if (el.dataset.counted === "true") return;
+      el.dataset.counted = "true";
+
+      const target = Number(el.dataset.countTarget);
+      const suffix = el.dataset.countSuffix || "";
+      if (!Number.isFinite(target) || reducedMotion) {
+        el.textContent = formatValue(target, suffix);
+        return;
+      }
+
+      const duration = 1400;
+      const startTime = performance.now();
+      el.textContent = formatValue(0, suffix);
+
+      const step = (now) => {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(eased * target);
+        el.textContent = formatValue(current, suffix);
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        } else {
+          el.textContent = formatValue(target, suffix);
+        }
+      };
+
+      window.requestAnimationFrame(step);
+    };
+
+    if ("IntersectionObserver" in window) {
+      const counterObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              animateCounter(entry.target);
+              counterObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.35 }
+      );
+      counterNodes.forEach((node) => counterObserver.observe(node));
+    } else {
+      counterNodes.forEach(animateCounter);
+    }
+  }
 })();
