@@ -142,6 +142,10 @@
 
       if (tPrev) tPrev.disabled = pages <= 1;
       if (tNext) tNext.disabled = pages <= 1;
+      const controlsWrap = tDotsWrap.closest(".tcontrols");
+      if (controlsWrap) {
+        controlsWrap.style.display = pages <= 1 ? "none" : "flex";
+      }
     }
 
     function startAutoSlide() {
@@ -267,5 +271,32 @@
     } else {
       counterNodes.forEach(animateCounter);
     }
+  }
+
+  // Click-to-Enlarge Lightbox for Session Feedback Photos
+  const lightbox = document.getElementById("feedback-lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxCaption = document.getElementById("lightbox-caption");
+  const lightboxClose = document.getElementById("lightbox-close");
+
+  if (lightbox && lightboxImg && lightboxCaption) {
+    document.querySelectorAll("[data-lightbox-src]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        lightboxImg.src = btn.dataset.lightboxSrc || "";
+        lightboxImg.alt = btn.dataset.lightboxAlt || "";
+        lightboxCaption.textContent = btn.dataset.lightboxCaption || "";
+        lightbox.showModal();
+      });
+    });
+
+    if (lightboxClose) {
+      lightboxClose.addEventListener("click", () => lightbox.close());
+    }
+
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) {
+        lightbox.close();
+      }
+    });
   }
 })();

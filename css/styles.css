@@ -1092,10 +1092,24 @@ h3 {
   border-color: var(--accent);
 }
 
+.tcard-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
 .tcard-quote-icon {
   color: var(--gold-bright);
   line-height: 1;
   display: inline-flex;
+}
+
+.tcard-stars {
+  color: var(--gold-bright);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  line-height: 1;
 }
 
 .tcard-text {
@@ -1134,6 +1148,17 @@ h3 {
   border-radius: 50%;
   object-fit: cover;
   object-position: center top;
+}
+
+.tcard-initials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--lavender);
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--deep);
 }
 
 .tcard-name {
@@ -1204,6 +1229,184 @@ h3 {
 .tdot.active {
   width: 24px;
   background: var(--primary);
+}
+
+/* Handwritten & Verified Session Feedback Photo Gallery */
+.feedback-block {
+  margin-top: 34px;
+}
+
+.feedback-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.feedback-card {
+  margin: 0;
+  padding: 14px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.feedback-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card);
+  border-color: var(--accent);
+}
+
+.feedback-card:nth-child(1) {
+  background: linear-gradient(155deg, var(--lavender), #E7D6F8);
+  border-color: var(--accent);
+}
+
+.feedback-card:nth-child(1) .feedback-frame {
+  background: var(--white);
+}
+
+.feedback-card:nth-child(1) .feedback-caption {
+  color: var(--deep);
+}
+
+.feedback-card:nth-child(2) {
+  background: linear-gradient(155deg, var(--deep), var(--primary));
+  border-color: rgba(105, 53, 168, 0.35);
+}
+
+.feedback-card:nth-child(2) .feedback-frame {
+  background: var(--white);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.feedback-card:nth-child(2) .feedback-caption {
+  color: var(--white);
+}
+
+.feedback-card:nth-child(3) {
+  background: linear-gradient(155deg, var(--gold-tint), #FBE8B0);
+  border-color: var(--gold-line);
+}
+
+.feedback-card:nth-child(3) .feedback-frame {
+  background: #FFFDF7;
+  border-color: var(--gold-line);
+}
+
+.feedback-card:nth-child(3) .feedback-caption {
+  color: var(--gold-text);
+}
+
+.feedback-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: zoom-in;
+}
+
+.feedback-frame {
+  position: relative;
+  border-radius: 14px;
+  background: var(--soft-bg);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  padding: 8px;
+}
+
+.feedback-frame img {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+.feedback-zoom {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(50, 22, 79, 0.84);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.feedback-caption {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: center;
+  padding-bottom: 2px;
+}
+
+/* Feedback Lightbox */
+dialog.lightbox-dialog {
+  width: min(820px, calc(100vw - 24px));
+  max-height: calc(100dvh - 28px);
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--white);
+  box-shadow: var(--shadow-modal);
+  margin: auto;
+  overflow: auto;
+}
+
+dialog.lightbox-dialog::backdrop {
+  background: rgba(35, 14, 58, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.lightbox-close {
+  display: flex;
+  margin-left: auto;
+  margin-bottom: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--lavender);
+  color: var(--deep);
+  font-size: 20px;
+  line-height: 1;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-close:hover {
+  background: var(--gold-bright);
+  border-color: var(--gold-bright);
+}
+
+.lightbox-figure {
+  margin: 0;
+  text-align: center;
+}
+
+.lightbox-figure img {
+  width: 100%;
+  max-height: calc(100dvh - 150px);
+  object-fit: contain;
+  border-radius: 14px;
+  background: var(--soft-bg);
+}
+
+.lightbox-figure figcaption {
+  margin-top: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--deep);
 }
 
 /* ==========================================================================
@@ -1925,6 +2128,14 @@ h3 {
   }
   .tcard {
     flex: 0 0 100%;
+  }
+  .feedback-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .feedback-frame img {
+    height: auto;
+    max-height: 280px;
   }
   .stick-bar {
     display: flex;
