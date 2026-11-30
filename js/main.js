@@ -11,7 +11,7 @@
    * Paste your Razorpay Payment Page URL below once ready (e.g. "https://rzp.io/l/...").
    * While empty, CTA buttons smoothly scroll to the registration details section (#register).
    */
-  const RAZORPAY_PAGE_URL = "";
+  const RAZORPAY_PAGE_URL = "https://rzp.io/rzp/QWV5yJ6";
 
   const header = document.getElementById("site-header");
   const hero = document.getElementById("hero");
