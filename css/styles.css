@@ -1240,6 +1240,7 @@ h3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
+  align-items: center;
 }
 
 .feedback-card {
@@ -1282,6 +1283,10 @@ h3 {
 .feedback-card:nth-child(2) .feedback-frame {
   background: var(--white);
   border-color: rgba(255, 255, 255, 0.24);
+}
+
+.feedback-card:nth-child(2) .feedback-frame img {
+  height: 295px;
 }
 
 .feedback-card:nth-child(2) .feedback-caption {
@@ -2135,7 +2140,11 @@ dialog.lightbox-dialog::backdrop {
   }
   .feedback-frame img {
     height: auto;
-    max-height: 280px;
+    max-height: 220px;
+  }
+  .feedback-card:nth-child(2) .feedback-frame img {
+    height: auto;
+    max-height: 360px;
   }
   .stick-bar {
     display: flex;
