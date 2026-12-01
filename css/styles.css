@@ -327,11 +327,48 @@ h3 {
    Hero Section
    ========================================================================== */
 .hero {
+  position: relative;
+  overflow: hidden;
   padding-top: 44px;
   padding-bottom: 68px;
   background:
-    radial-gradient(640px 420px at 86% 22%, rgba(105, 53, 168, 0.08), transparent 72%),
-    linear-gradient(180deg, #F9F5FD 0%, var(--soft-bg) 100%);
+    radial-gradient(680px 500px at 84% 26%, rgba(105, 53, 168, 0.14), transparent 70%),
+    radial-gradient(560px 420px at 22% 16%, rgba(244, 184, 30, 0.12), transparent 68%),
+    radial-gradient(460px 360px at 78% 84%, rgba(217, 148, 0, 0.09), transparent 70%),
+    linear-gradient(155deg, #F3EAFB 0%, #FAF6FE 48%, #FFFDF7 78%, var(--soft-bg) 100%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(rgba(105, 53, 168, 0.13) 1.15px, transparent 1.15px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse 84% 78% at 74% 38%, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.25) 58%, transparent 84%);
+  mask-image: radial-gradient(ellipse 84% 78% at 74% 38%, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.25) 58%, transparent 84%);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  top: -70px;
+  right: -5%;
+  width: 540px;
+  height: 540px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  border: 1px solid rgba(105, 53, 168, 0.1);
+  box-shadow:
+    0 0 0 38px rgba(244, 184, 30, 0.04),
+    inset 0 0 0 58px rgba(105, 53, 168, 0.03);
+}
+
+.hero .wrap {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-grid {
@@ -2146,6 +2183,17 @@ dialog.lightbox-dialog::backdrop {
   .hero {
     padding-top: 26px;
     padding-bottom: 48px;
+  }
+  .hero::before {
+    -webkit-mask-image: radial-gradient(ellipse 92% 72% at 50% 62%, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.2) 60%, transparent 86%);
+    mask-image: radial-gradient(ellipse 92% 72% at 50% 62%, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.2) 60%, transparent 86%);
+  }
+  .hero::after {
+    top: auto;
+    bottom: 24px;
+    right: -46px;
+    width: 340px;
+    height: 340px;
   }
   .hero-grid {
     grid-template-columns: 1fr;
