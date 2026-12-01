@@ -23,8 +23,8 @@
   --gold-line: #EED99B;
   --gold-text: #8B5C00;
 
-  --display: "Lora", Georgia, "Times New Roman", serif;
-  --ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display: "Playfair Display", "Noto Sans Devanagari", Georgia, "Times New Roman", serif;
+  --ui: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --shadow-soft: 0 6px 24px rgba(50, 22, 79, 0.05);
   --shadow-card: 0 14px 34px rgba(50, 22, 79, 0.09);
@@ -218,16 +218,16 @@ h3 {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(252, 250, 254, 0.95);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-bottom: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(230, 218, 243, 0.8);
   transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .header.scrolled {
   border-bottom-color: var(--line);
-  box-shadow: 0 6px 20px rgba(50, 22, 79, 0.05);
+  box-shadow: 0 6px 20px rgba(50, 22, 79, 0.06);
 }
 
 .header-inner {
@@ -235,7 +235,7 @@ h3 {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  height: 72px;
+  height: 70px;
 }
 
 .brand-link {
@@ -329,7 +329,9 @@ h3 {
 .hero {
   padding-top: 44px;
   padding-bottom: 68px;
-  background: var(--soft-bg);
+  background:
+    radial-gradient(640px 420px at 86% 22%, rgba(105, 53, 168, 0.08), transparent 72%),
+    linear-gradient(180deg, #F9F5FD 0%, var(--soft-bg) 100%);
 }
 
 .hero-grid {
@@ -340,23 +342,45 @@ h3 {
 }
 
 .hero-kicker {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--white);
+  border: 1px solid rgba(105, 53, 168, 0.14);
+  box-shadow: 0 2px 10px rgba(50, 22, 79, 0.03);
   font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--primary);
-  margin-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+.hero-kicker::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  flex-shrink: 0;
 }
 
 .hero-byline {
   font-family: var(--display);
   font-style: normal;
   font-weight: 700;
-  font-size: clamp(19px, 2.1vw, 23px);
+  font-size: clamp(21px, 2.3vw, 25px);
   color: var(--primary);
   margin: 0 0 10px;
   line-height: 1.28;
+}
+
+.hero h1 {
+  font-size: clamp(27px, 4.1vw, 54px);
+  line-height: 1.08;
+  font-weight: 700;
 }
 
 .hero h1 .gold-word {
@@ -364,21 +388,22 @@ h3 {
 }
 
 .hero h1 .accent-text {
-  color: var(--deep);
+  color: var(--primary);
   display: block;
+  white-space: nowrap;
 }
 
 .hero-promise {
-  font-family: var(--display);
-  font-size: clamp(17px, 1.8vw, 20px);
-  font-weight: 600;
-  color: var(--deep);
-  margin: 18px 0 6px;
-  line-height: 1.42;
+  font-family: var(--ui);
+  font-size: clamp(16px, 1.6vw, 18px);
+  font-weight: 400;
+  color: var(--text);
+  margin: 16px 0 6px;
+  line-height: 1.5;
 }
 
 .hero-sub {
-  font-size: 15.5px;
+  font-size: 16.5px;
   color: var(--muted);
   margin: 0 0 24px;
 }
@@ -387,7 +412,7 @@ h3 {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
-  margin-bottom: 14px;
+  margin-bottom: 18px;
 }
 
 .hero-price-bar {
@@ -396,20 +421,20 @@ h3 {
   align-items: center;
   gap: 8px 14px;
   max-width: 100%;
-  padding: 11px 18px;
+  padding: 9px 20px 9px 10px;
   margin-bottom: 24px;
-  border-radius: 16px;
-  background: linear-gradient(135deg, var(--lavender), var(--white));
-  border: 1.5px solid var(--accent);
-  box-shadow: var(--shadow-soft);
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--deep), var(--primary));
+  border: 1px solid rgba(244, 184, 30, 0.3);
+  box-shadow: 0 10px 24px rgba(50, 22, 79, 0.14);
 }
 
 .hero-offer-pill {
-  padding: 4px 10px;
+  padding: 6px 13px;
   border-radius: 999px;
-  background: var(--gold-tint);
-  border: 1px solid var(--gold-line);
-  color: var(--gold-text);
+  background: var(--gold-bright);
+  border: 0;
+  color: var(--deep);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -420,24 +445,24 @@ h3 {
 .hero-price-group {
   display: inline-flex;
   align-items: baseline;
-  gap: 8px;
+  gap: 9px;
 }
 
 .hero-price-old {
   font-family: var(--display);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 600;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.68);
   text-decoration: line-through;
   text-decoration-thickness: 1.8px;
 }
 
 .hero-price-now {
   font-family: var(--display);
-  font-size: 21px;
+  font-size: 24px;
   font-weight: 700;
-  color: var(--deep);
-  line-height: 1.1;
+  color: var(--gold-bright);
+  line-height: 1.08;
 }
 
 .when-card {
@@ -447,16 +472,17 @@ h3 {
   padding: 12px 18px;
   border-radius: 16px;
   background: var(--white);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(105, 53, 168, 0.12);
+  box-shadow: 0 3px 14px rgba(50, 22, 79, 0.035);
 }
 
 .when-icon {
   width: 38px;
   height: 38px;
   border-radius: 11px;
-  background: var(--lavender);
-  color: var(--primary);
+  background: var(--soft-bg);
+  color: var(--gold);
+  border: 1px solid rgba(105, 53, 168, 0.1);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -464,25 +490,25 @@ h3 {
 }
 
 .when-icon-gold {
-  background: var(--gold-tint);
+  background: var(--soft-bg);
   color: var(--gold);
-  border: 1px solid var(--gold-line);
+  border: 1px solid rgba(105, 53, 168, 0.1);
 }
 
 .when-label {
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--gold);
   line-height: 1.2;
 }
 
 .when-val {
   font-family: var(--display);
-  font-size: 15.5px;
+  font-size: 16px;
   font-weight: 700;
-  color: var(--deep);
+  color: #111111;
   line-height: 1.25;
   margin-top: 2px;
   white-space: nowrap;
@@ -497,7 +523,7 @@ h3 {
 
 .hero-note {
   margin: 16px 0 0;
-  font-size: 13.5px;
+  font-size: 14.5px;
   color: var(--muted);
   line-height: 1.5;
 }
@@ -505,7 +531,7 @@ h3 {
 .hero-note strong {
   display: block;
   margin-top: 4px;
-  font-size: 14.5px;
+  font-size: 15.5px;
   color: var(--deep);
 }
 
@@ -537,6 +563,7 @@ h3 {
   overflow: hidden;
   aspect-ratio: 4 / 4.75;
   background: var(--deep);
+  border: 2px solid rgba(255, 255, 255, 0.9);
   box-shadow: 0 18px 44px rgba(35, 14, 58, 0.2);
 }
 
@@ -2123,6 +2150,9 @@ dialog.lightbox-dialog::backdrop {
   .hero-grid {
     grid-template-columns: 1fr;
     gap: 32px;
+  }
+  .hero h1 {
+    font-size: clamp(27px, 7.4vw, 46px);
   }
   .hero-when {
     gap: 10px;

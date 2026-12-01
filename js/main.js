@@ -27,8 +27,12 @@
     });
   }
 
-  // Sticky Header & Mobile Bottom Bar visibility
+  const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let scrollRaf = null;
+
+  // Sticky Header & Mobile Bottom Bar visibility (batched reads/writes in rAF)
   function updateScrollState() {
+    scrollRaf = null;
     const scrollY = window.scrollY || window.pageYOffset;
     if (header) {
       header.classList.toggle("scrolled", scrollY > 12);
@@ -37,30 +41,34 @@
       const heroBottom = hero.getBoundingClientRect().bottom;
       stickyBar.classList.toggle("on", heroBottom < 60);
     }
-    if (scards.length) {
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (!reducedMotion) {
-        scards.forEach((card, index) => {
-          const next = scards[index + 1];
-          if (!next) {
-            card.style.transform = "";
-            card.style.filter = "";
-            return;
-          }
-          const cardTop = card.getBoundingClientRect().top;
-          const nextTop = next.getBoundingClientRect().top;
-          const overlap = Math.max(0, Math.min(1, 1 - (nextTop - cardTop) / 240));
-          const scale = 1 - overlap * 0.035;
-          const dim = 1 - overlap * 0.08;
-          card.style.transform = `scale(${scale.toFixed(4)})`;
-          card.style.filter = `brightness(${dim.toFixed(3)})`;
-        });
-      }
+    if (scards.length && !reducedMotionQuery.matches) {
+      const tops = scards.map((card) => card.getBoundingClientRect().top);
+      scards.forEach((card, index) => {
+        if (index === scards.length - 1) {
+          card.style.transform = "";
+          card.style.filter = "";
+          return;
+        }
+        const overlap = Math.max(0, Math.min(1, 1 - (tops[index + 1] - tops[index]) / 240));
+        const scale = 1 - overlap * 0.035;
+        const dim = 1 - overlap * 0.08;
+        card.style.transform = `scale(${scale.toFixed(4)})`;
+        card.style.filter = `brightness(${dim.toFixed(3)})`;
+      });
     }
   }
 
-  window.addEventListener("scroll", updateScrollState, { passive: true });
-  window.addEventListener("resize", updateScrollState, { passive: true });
+  function scheduleScrollUpdate() {
+    if (scrollRaf) return;
+    scrollRaf = window.requestAnimationFrame(updateScrollUpdateSafe);
+  }
+
+  function updateScrollUpdateSafe() {
+    updateScrollState();
+  }
+
+  window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
+  window.addEventListener("resize", scheduleScrollUpdate, { passive: true });
   updateScrollState();
 
   // Subtle Entrance Animations
